@@ -1,8 +1,15 @@
 # Tiny Titans Football: backlog
 
-Updated 2026-12-04 for v0.8.0. BC decides the order.
+Updated 2026-12-04 for v0.8.1. BC decides the order.
 
 ## Done
+
+### v0.8.1 (2026-12-04: camera views and landscape only)
+
+- Camera views (BC's pick): Behind (as before) and Side, a broadcast view from the sideline that follows the ball. Settings, Camera. In game: C, the right stick press or the Camera button at the top. The stick follows the view.
+- Field goals and extra points aim from Behind in both views.
+- Landscape only (BC, 2026-12-04): Android locks to landscape. A tall browser window shows "Turn your device sideways to play" and pauses. The upright layout and camera are gone. Override row 12 (G6.1, G6.18).
+- New `tests/camera_check.gd`. `tests/orient_test.py` now checks the turn card.
 
 ### v0.8.0 (2026-12-04: snappy movement, Release A of the arcade plan)
 
@@ -134,6 +141,8 @@ Updated 2026-12-04 for v0.8.0. BC decides the order.
 - Arcade plan (BC, 2026-12-04): a full review by four agents (movement, pace and rules, bot data, outside research) led to `PLAN_ARCADE.md`: Release A snappy movement, B less waiting, C Arcade rules, D Quick defense, E big moments. BC said "Yes, start A". v0.8.0 is Release A.
 - Camera views (BC, 2026-12-04): "I want multiple camera angles, side and from behind the offence". BC picked two views, Behind your team (today) and Side view, switched in Settings and with an in-game key. Ships as v0.8.1 after v0.8.0.
 - Next after v0.8.1: Release B, less waiting (`PLAN_ARCADE.md`).
+- New player look (BC, 2026-12-04): "we need better images and animation. I dont like how the players look currently". BC picked style B, cartoon, from three pictures, and approved its style block. Front, side and back look views are made (`art_src/players/`). Next: BC approves the look, then marker-colour views, Meshy model and rig, animations. Plan in `CHARACTER_SPEC.md`.
+- Landscape only (BC, 2026-12-04): "this game can be horizontal only, remove vertical gameplay". In v0.8.1.
 - Bot baseline after v0.8.0 (seed 101, 12 games): 7 on 7 60.3 points, 34 percent of snaps 20+ yards. 11 on 11 24.7 points, 17 percent.
 
 - Staged for the next release (BC, 2026-11-19, 10:32 PM): full screen by default in the browser (G5.11, standards 19b). Pull kit 1.17.0 with `sync_common.sh`: the game goes full screen on the first tap, click or key press, and remembers when the player turns it off. Test: `tests/common` browser run, first click sets full screen. Also take G6.20 (120 frames a second) at the same release.
