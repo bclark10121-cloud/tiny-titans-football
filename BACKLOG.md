@@ -1,8 +1,15 @@
 # Tiny Titans Football: backlog
 
-Updated 2026-11-22 for v0.7.0. BC decides the order.
+Updated 2026-12-04 for v0.8.0. BC decides the order.
 
 ## Done
+
+### v0.8.0 (2026-12-04: snappy movement, Release A of the arcade plan)
+
+- Fast cuts for the player you control: a 90 degree cut 0.18 s, a reverse 0.27 s. The computer keeps the old rate.
+- A 0.15 s buffer for juke, dive and burst. Toggle sprint wired. Touch stick dead zone. Defense C reads Dive. A no longer sprints on defense.
+- Run cycle up to burst speed. Softer whiffs (0.5 s). Blocks keep 45 percent speed and never catch a receiver you control. Tighter camera. Jukes 0.26 s and 75 percent. Bad-throw picks 10 percent. Catch reach 2.5 yd. Lob hold 0.30 s.
+- New `tests/feel_check.gd` and `tests/buffer_check.gd`. The five release plan is in `PLAN_ARCADE.md`.
 
 ### v0.7.0 (2026-11-22: Quick game and the kit update)
 
@@ -123,6 +130,11 @@ Updated 2026-11-22 for v0.7.0. BC decides the order.
 - v0.3.5 (2026-11-16), sound effects in the browser. Found while fixing Tiny Tailwind's silent laser (BC said "yes" to the fix). Every sound effect had been silent in the browser: the Sfx bus in `default_bus_layout.tres` named no send, and with `default_playback_type.web=1` (sample playback) the browser plays such a bus nowhere. Music has a send, so it played. The Sfx bus now sends to Master. `tests/audio_test.py` now also checks that every bus names a send. A recording of the page with the music cut: one faint blip on v0.3.4, clear whistle and clicks on v0.3.5. Android was not affected. Version code 8.
 
 ## Now
+
+- Arcade plan (BC, 2026-12-04): a full review by four agents (movement, pace and rules, bot data, outside research) led to `PLAN_ARCADE.md`: Release A snappy movement, B less waiting, C Arcade rules, D Quick defense, E big moments. BC said "Yes, start A". v0.8.0 is Release A.
+- Camera views (BC, 2026-12-04): "I want multiple camera angles, side and from behind the offence". BC picked two views, Behind your team (today) and Side view, switched in Settings and with an in-game key. Ships as v0.8.1 after v0.8.0.
+- Next after v0.8.1: Release B, less waiting (`PLAN_ARCADE.md`).
+- Bot baseline after v0.8.0 (seed 101, 12 games): 7 on 7 60.3 points, 34 percent of snaps 20+ yards. 11 on 11 24.7 points, 17 percent.
 
 - Staged for the next release (BC, 2026-11-19, 10:32 PM): full screen by default in the browser (G5.11, standards 19b). Pull kit 1.17.0 with `sync_common.sh`: the game goes full screen on the first tap, click or key press, and remembers when the player turns it off. Test: `tests/common` browser run, first click sets full screen. Also take G6.20 (120 frames a second) at the same release.
 - Playtest sweep results (BC, 2026-11-19, 8:59 PM):
