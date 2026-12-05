@@ -1,8 +1,15 @@
 # Tiny Titans Football: backlog
 
-Updated 2026-12-04 for v0.9.0. BC decides the order.
+Updated 2026-12-05 for v0.10.0. BC decides the order.
 
 ## Done
+
+### v0.10.0 (2026-12-05: less waiting, Release B of `PLAN_ARCADE.md`)
+
+- The wait after a play is 1.2 s, not 2.3. A press skips it after the first 0.4 s. Touchdowns keep 2.0 s so the cheer plays out. Kicks 1.0 s, the Quick game drive banner 1.3 s.
+- On defense the snap comes 0.5 s after the presnap starts, not 1.7.
+- Burst lasts 3 s, not 2, and is ready again 4 s after it ends. A burst meter beside the label drains while it runs and fills while it charges, gold when ready. The sprint stamina bar is cream now, so gold only means burst ready.
+- A tackle takes 8 s off the clock, not 15. Bots: 7 on 7 45 plays and 80.6 points a game (was 34.8 and 60.3), big plays 34 percent (same). 11 on 11 48.5 plays, 34.5 points, 15 percent. A game takes about 10 minutes in real time (was about 9).
 
 ### v0.9.0 (2026-12-04: new players, style B cartoon)
 
@@ -150,7 +157,7 @@ Updated 2026-12-04 for v0.9.0. BC decides the order.
 
 - Arcade plan (BC, 2026-12-04): a full review by four agents (movement, pace and rules, bot data, outside research) led to `PLAN_ARCADE.md`: Release A snappy movement, B less waiting, C Arcade rules, D Quick defense, E big moments. BC said "Yes, start A". v0.8.0 is Release A.
 - Camera views (BC, 2026-12-04): "I want multiple camera angles, side and from behind the offence". BC picked two views, Behind your team (today) and Side view, switched in Settings and with an in-game key. Ships as v0.8.1 after v0.8.0.
-- Next after v0.8.1: Release B, less waiting (`PLAN_ARCADE.md`).
+- Release B shipped in v0.10.0. Next: Release C, Arcade rules (`PLAN_ARCADE.md`). It touches pillar 3, so BC decides.
 - New player look (BC, 2026-12-04): "we need better images and animation. I dont like how the players look currently". BC picked style B, cartoon, from three pictures, and approved its style block. Front, side and back look views are made (`art_src/players/`). Next: Shipped in v0.9.0. Later: a forward dive tackle clip and a push clip for blocks. Plan in `CHARACTER_SPEC.md`.
 - Small fix from the v0.9.0 fake player: after Restart or Continue mid-throw, the QB finishes the last third of a second of the throw clip at the new spot. Looks only. Cut the shot clip when `reset_play` clears `throw_t` (`scripts/player_model.gd`).
 - Shelf card picture (BC, 2026-12-05): option A, a pass in the air with the new players.
