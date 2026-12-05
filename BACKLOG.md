@@ -1,8 +1,14 @@
 # Tiny Titans Football: backlog
 
-Updated 2026-12-05 for v0.10.0. BC decides the order.
+Updated 2026-12-05 for v0.10.1. BC decides the order.
 
 ## Done
+
+### v0.10.1 (2026-12-05: the ball in the hands and a new icon)
+
+- BC: "change how the player holds the ball. It looks like its floating right now". The held ball rides the carrier's right hand bone. Runners tuck it against the chest while the left arm pumps. The QB and the punter hold it in both hands. A tackled carrier keeps it in his hand.
+- Inside run handoffs go hand to hand at a mesh point. Wide runs and tosses use a short toss. Throws, punts and fumbles start from the hands. The ball is smaller (0.30 by 0.50) and rests on the turf and on its tip for kicks.
+- New app icon (BC, 2026-12-05): Painted C, a flying football over a teal badge, made with Gemini. Options and source in `art_src/icon/`.
 
 ### v0.10.0 (2026-12-05: less waiting, Release B of `PLAN_ARCADE.md`)
 
@@ -157,7 +163,7 @@ Updated 2026-12-05 for v0.10.0. BC decides the order.
 
 - Arcade plan (BC, 2026-12-04): a full review by four agents (movement, pace and rules, bot data, outside research) led to `PLAN_ARCADE.md`: Release A snappy movement, B less waiting, C Arcade rules, D Quick defense, E big moments. BC said "Yes, start A". v0.8.0 is Release A.
 - Camera views (BC, 2026-12-04): "I want multiple camera angles, side and from behind the offence". BC picked two views, Behind your team (today) and Side view, switched in Settings and with an in-game key. Ships as v0.8.1 after v0.8.0.
-- Release B shipped in v0.10.0. Next: Release C, Arcade rules (`PLAN_ARCADE.md`). It touches pillar 3, so BC decides.
+- Release B shipped in v0.10.0. Next: Release C, Arcade rules, as v0.11.0. BC set the scope on 2026-12-05 (see Decisions). Brief: `briefs/v0.11.0/01_arcade_rules.md`.
 - New player look (BC, 2026-12-04): "we need better images and animation. I dont like how the players look currently". BC picked style B, cartoon, from three pictures, and approved its style block. Front, side and back look views are made (`art_src/players/`). Next: Shipped in v0.9.0. Later: a forward dive tackle clip and a push clip for blocks. Plan in `CHARACTER_SPEC.md`.
 - Small fix from the v0.9.0 fake player: after Restart or Continue mid-throw, the QB finishes the last third of a second of the throw clip at the new spot. Looks only. Cut the shot clip when `reset_play` clears `throw_t` (`scripts/player_model.gd`).
 - Shelf card picture (BC, 2026-12-05): option A, a pass in the air with the new players.
@@ -258,6 +264,7 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 
 ## Decisions from BC
 
+- 2026-12-05: Release C, Arcade rules. A Rules setting, Classic or Arcade, Classic stays the default. Arcade: 20 yard first downs and no kickoffs (the receiving team starts at its own 25). Not taken: two-point try from the 5, Go for 3, catch-up boost. Ships as v0.11.0.
 - 2026-11-22, 8:39 PM: "finish the next change and add the rest to backlog when i have enough tokens to finish". v0.7.0 ships with Quick game. Everything else waits in Next. Yes to cloning game-signing for this APK.
 - 2026-11-22, 7:57 PM: "cut down the scope to only 1 hour". Picked Quick game mode to ship with the kit update. The other ideas move to later releases.
 - 2026-11-22, 7:19 PM: decision page picks (https://bclark10121-cloud.github.io/bc-decisions/2026-11-22-tiny-titans-v070/). New teams: Dune City Scorpions, Glacier Point Foxes, Pine Ridge Badgers and Lantern Bay Lobsters. Aim arc: dotted arc and landing ring. Star marker: a gold star over the helmet. Names: Titan Tokens, Dynasty (the long mode, not Career), Coach's call and Quick game.
