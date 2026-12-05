@@ -1,8 +1,18 @@
 # Tiny Titans Football: backlog
 
-Updated 2026-12-04 for v0.8.1. BC decides the order.
+Updated 2026-12-04 for v0.9.0. BC decides the order.
 
 ## Done
+
+### v0.9.0 (2026-12-04: new players, style B cartoon)
+
+- New player model in BC's pick, style B cartoon: made with Gemini concept art and Meshy (model, rig, library motions), colour baked in Blender. 3,069 triangles and 22 bones each (E3.1).
+- Team colours paint the jersey, pants, helmet and trim. Socks and stripes take a darker jersey colour, as in the approved picture.
+- Toon shading with a soft rim light and a dark outline. Numbers on the chest and back.
+- 11 clips: idle, walk, run, throw, catch, dive, block, knocked down, get up, kick and cheer, timed to the game.
+- Calmer run (BC): the arms pump about 1.7 times a second at a sprint, down from 3.
+- Linemen wider, receivers and corners slimmer. The old players come back if the model fails to load.
+- New `tests/model_check.gd`.
 
 ### v0.8.1 (2026-12-04: camera views and landscape only)
 
@@ -141,7 +151,9 @@ Updated 2026-12-04 for v0.8.1. BC decides the order.
 - Arcade plan (BC, 2026-12-04): a full review by four agents (movement, pace and rules, bot data, outside research) led to `PLAN_ARCADE.md`: Release A snappy movement, B less waiting, C Arcade rules, D Quick defense, E big moments. BC said "Yes, start A". v0.8.0 is Release A.
 - Camera views (BC, 2026-12-04): "I want multiple camera angles, side and from behind the offence". BC picked two views, Behind your team (today) and Side view, switched in Settings and with an in-game key. Ships as v0.8.1 after v0.8.0.
 - Next after v0.8.1: Release B, less waiting (`PLAN_ARCADE.md`).
-- New player look (BC, 2026-12-04): "we need better images and animation. I dont like how the players look currently". BC picked style B, cartoon, from three pictures, and approved its style block. Front, side and back look views are made (`art_src/players/`). Next: BC approves the look, then marker-colour views, Meshy model and rig, animations. Plan in `CHARACTER_SPEC.md`.
+- New player look (BC, 2026-12-04): "we need better images and animation. I dont like how the players look currently". BC picked style B, cartoon, from three pictures, and approved its style block. Front, side and back look views are made (`art_src/players/`). Next: Shipped in v0.9.0. Later: a forward dive tackle clip and a push clip for blocks. Plan in `CHARACTER_SPEC.md`.
+- Small fix from the v0.9.0 fake player: after Restart or Continue mid-throw, the QB finishes the last third of a second of the throw clip at the new spot. Looks only. Cut the shot clip when `reset_play` clears `throw_t` (`scripts/player_model.gd`).
+- Shelf card picture (BC, 2026-12-05): option A, a pass in the air with the new players.
 - Landscape only (BC, 2026-12-04): "this game can be horizontal only, remove vertical gameplay". In v0.8.1.
 - Bot baseline after v0.8.0 (seed 101, 12 games): 7 on 7 60.3 points, 34 percent of snaps 20+ yards. 11 on 11 24.7 points, 17 percent.
 
