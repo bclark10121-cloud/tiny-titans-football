@@ -1,8 +1,18 @@
 # Tiny Titans Football: backlog
 
-Updated 2026-12-05 for v0.12.0. BC decides the order.
+Updated 2026-12-06 for v0.13.0. BC decides the order.
 
 ## Done
+
+### v0.13.0 (2026-12-06: polish from the second review)
+
+- BC asked for an overall look at gameplay and UI with several agents (2026-12-05). Five reviewers reported: feel, UI, the first ten minutes, pace numbers and the genre. This release builds what needed no decision from BC, in five pieces (`briefs/v0.13.0/`).
+- Hits and sound: a hit stop and a camera kick on every tackle and sack, sounds for the juke, burst, throw, catch, whiff, first down and sack, a gold Big play banner at 30 yards, callouts and a score pop. The juke goes away from the nearest tackler with the stick centred. Settings shows Screen shake and Reduce motion.
+- Read the field (idea 14): open receivers in green, amber or red, first-game hints, the play name as a banner, Coach's pick, a tip for every play and a possession chip.
+- Menus and screens (idea 15): a second press on Restart and Title, clearer call panels, a box score on the end screen, Start a season after an Exhibition, Difficulty, Rules and Defense on the team screen, Back at the top of the Season screen and a Next record line on the title.
+- A smarter computer: fourth down choices, option reads, more jukes, the sack bonus only for passers, a `--diff=` switch for bot runs.
+- Seeded games repeat, so `tests/model_check.gd` gives the same answer on every run. The ball slides between hands.
+- Bots (seed 101, 12 games, both teams' points): 7 on 7 Classic 79.9 (79.2 in v0.12.0), Arcade 84.3 (79.2). 11 on 11 Classic 42.8 (32.2), Arcade 34.5 (33.3). The 11 on 11 rise comes from the computer going for it on fourth down (punts 3.5 to 1.9 a game) and live option plays.
 
 ### v0.12.0 (2026-12-05: Quick defense, Release D of `PLAN_ARCADE.md`)
 
@@ -58,7 +68,7 @@ Updated 2026-12-05 for v0.12.0. BC decides the order.
 
 ### v0.7.0 (2026-11-22: Quick game and the kit update)
 
-- Quick game mode (idea 19, from the Retro Bowl review, BC's pick for the one-hour scope). Offense only. Your drives start at your own 25. The other team's drives are simulated and shown as one line. Two halves, no kickoffs, no punts played, a tie stands. About 5 minutes at the default quarter length.
+- Quick game mode (idea 19, from the Retro Bowl review, BC's pick for the one-hour scope). Offense only. Your drives start at your own 25. The other team's drives are simulated and shown as one line. Two halves, no kickoffs, no punts played, a tie stands. About 5 minutes at the default quarter length (measured in v0.13.0: four 2 minute quarters, 9 to 10 real minutes).
 - Sim this week on the Season screen, with a second press. It counts in the standings only.
 - Shared kit 1.15.0 to 1.27.0. Full screen by default in the browser (G5.11). No 60 frame cap: up to 120 frames a second (G6.20). 1080p and wider screens edge to edge (G6.21).
 - Camera, turning and leaning ease the same at 30, 60 and 120 frames a second. New `tests/fps_check.gd`.
@@ -176,10 +186,19 @@ Updated 2026-12-05 for v0.12.0. BC decides the order.
 
 ## Now
 
-- Fix: `tests/model_check.gd` in-game ball checks are flaky (found at the v0.12.0 gate, also on v0.11.0 code: fails 2 runs in 3). The seeded game does not repeat, and one run shows a handoff slide of 0.58 a frame against the 0.40 limit. Make the game part repeat and fix the slide.
+- Next: v0.14.0, Release F of `PLAN_ARCADE.md` (BC's scope, 2026-12-05): the truck move on the Juke button, a guided first game of three plays and timing windows by difficulty. Briefs in `briefs/v0.14.0/`. BC says go before the build starts.
+- From v0.13.0, small and open:
+  - `tests/qol_check.gd` mixes real time and game time (`create_timer` and `Time.get_ticks_msec()` against game steps), so it can fail on a busy PC. A small test fix.
+  - The computer's option QB almost never pitches (0.1 a game in 7 on 7). In 11 on 11 three option and read plays average 3.4 to 3.9 yards against 6.3 for all runs. Tune `OPT_KEY_OUT` and `OPT_PITCH_OUT`.
+  - Arcade 11 on 11 still punts 4.9 times a game against 1.9 in Classic. Brief 04 aimed for no more than Classic.
+  - Quick defense in 11 on 11 now holds the computer to 57 percent of its Play it points (75 percent in v0.12.0), because Play it scoring rose.
+  - At Text size Large and Larger the Menu row reaches over the score box while the game is paused. A smaller row font or a second row would fix it.
+  - A carrier tackled on the tick he reaches the goal line is down at the goal line, not a touchdown. The same order as before v0.13.0.
+  - At 667 x 375 with Text size Larger the play call panel covers the possession line and the tip line sits at the bottom edge. Coach's pick can sit on a tab that is not open first. A touch throw button can cover a receiver's tag.
+  - Not heard or seen by a person yet: the sound pitches in a browser, the juke hop in Side view, the score pop, touch hints on a real phone.
 - Arcade plan (BC, 2026-12-04): a full review by four agents (movement, pace and rules, bot data, outside research) led to `PLAN_ARCADE.md`: Release A snappy movement, B less waiting, C Arcade rules, D Quick defense, E big moments. BC said "Yes, start A". v0.8.0 is Release A.
 - Camera views (BC, 2026-12-04): "I want multiple camera angles, side and from behind the offence". BC picked two views, Behind your team (today) and Side view, switched in Settings and with an in-game key. Ships as v0.8.1 after v0.8.0.
-- Release B shipped in v0.10.0, Release C in v0.11.0, Release D in v0.12.0. Next: Release E, big moments (`PLAN_ARCADE.md`, no pillar changes). BC picks the order of its five pieces.
+- Release B shipped in v0.10.0, Release C in v0.11.0, Release D in v0.12.0. v0.13.0 shipped the juice from Release E (item 2). The rest of Release E waits: hot hands, drag to aim passing and loose balls that bounce.
 - New player look (BC, 2026-12-04): "we need better images and animation. I dont like how the players look currently". BC picked style B, cartoon, from three pictures, and approved its style block. Front, side and back look views are made (`art_src/players/`). Next: Shipped in v0.9.0. Later: a forward dive tackle clip and a push clip for blocks. Plan in `CHARACTER_SPEC.md`.
 - Small fix from the v0.9.0 fake player: after Restart or Continue mid-throw, the QB finishes the last third of a second of the throw clip at the new spot. Looks only. Cut the shot clip when `reset_play` clears `throw_t` (`scripts/player_model.gd`).
 - Shelf card picture (BC, 2026-12-05): option A, a pass in the air with the new players.
@@ -242,8 +261,8 @@ Open:
 11. More music from Patch.gg for menus and halftime.
 12. Onside kicks.
 13. 7 on 7 playbook: plays drawn for 7 a side. Today 7 on 7 uses the 11 on 11 plays with the extra players taken out.
-14. Open receiver colours. Each receiver's button label turns green when open and red when covered. A help for new players.
-15. Box score at the end of the game: passing and rushing yards, completions and the longest play. Today the end screen shows total yards and turnovers.
+14. Done in v0.13.0. Open receiver colours. Each receiver's button label turns green when open and red when covered. A help for new players.
+15. Done in v0.13.0. Box score at the end of the game: passing and rushing yards, completions and the longest play.
 
 From the Retro Bowl review (2026-11-22). Idea 19 is in v0.7.0. The rest wait for BC's pick. Sizes are estimates.
 
@@ -311,6 +330,32 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 - 2026-11-15: Claude picks the quality of life items for v0.3.0 (BC: "use your best judgement").
 - 2026-11-15: v0.3.0 holds the burst button, season mode and the quality of life items together (BC: "move forward with the next release").
 - 2026-11-15: LT is the burst and RT stays hold-to-sprint. BC asked for RT, then kept LT.
+
+## Decisions waiting on BC (from the second review, 2026-12-05)
+
+1. 7 on 7 scores about 80 points a game. 11 on 11 scores about 40 after v0.13.0.
+2. Game length: a 7 on 7 game uses about 11.8 s of clock a play and runs 12 to 14 real minutes against the pillar's 10. `TACKLE_CLOCK` 12 or a 95 s quarter would bring it near 10.
+3. A Quick game takes 9 to 10 real minutes, not the 5 the page says. Shorter quarters for Quick games, or change the words.
+4. Quick game: the bot wins by 27 on average. Catch-up help for the other team or not.
+5. Defaults for a new slot: Arcade or Classic, Easy or Normal, Text size Larger on phones.
+6. More moves: receiver control while the ball flies, kick aiming, shedding a block, a defense tell before the snap.
+7. Where the Quick defense meter sits (it covers the middle of the field).
+
+## Judgment calls made in v0.13.0 (BC to confirm or change)
+
+1. The hit stop is 0.03 to 0.09 s by closing speed, and the camera kick at most 0.35 yards. Reduce motion turns both off.
+2. A Big play is a gain of 30 yards or more that is not a touchdown.
+3. The player's juke keeps more forward speed (7, was 5). The computer's keeps 5, so its scoring does not move.
+4. Open means 3 yards or more from the nearest defender, tight 1.5 to 3, covered under 1.5. Hard shows only open.
+5. First-game hints go by the slot's record (0-0-0) and retire after 3 uses each.
+6. Coach's pick: short yardage Inside Dive, medium Quick Slants, long Go Deep on 3rd and 4th, a kick on 4th and more than 3. It marks a card and never calls it.
+7. The computer goes for it on 4th and 3 or less past midfield, on 4th and 10 or less past its own 40 in Arcade, and when it trails by more than 8 in the fourth quarter with 12 or less to go.
+8. The computer's runner jukes 35 percent of the time (was 22) with one more try. Measured: points up 6 percent in 7 on 7 and 5 percent in 11 on 11.
+9. Option plays ship at 3.4 to 12 yards a play. Three of them sit a little under 4 yards in 11 on 11. No more tuning in this release.
+10. 11 on 11 Classic scores about 40 points a game now, up from 32. Not tuned back: scoring is BC's call.
+11. Restart and Title arm for 4 seconds and read "Press again to restart" and "Press again to leave" on two lines.
+12. The Yards line now adds whole yards a play, so it equals passing plus rushing in the box score.
+13. Ten play tips were reworded to say when to call the play.
 
 ## Judgment calls made in v0.3.5 (BC to confirm or change)
 
