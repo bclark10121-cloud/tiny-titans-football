@@ -1,8 +1,16 @@
 # Tiny Titans Football: backlog
 
-Updated 2026-12-05 for v0.11.0. BC decides the order.
+Updated 2026-12-05 for v0.12.0. BC decides the order.
 
 ## Done
+
+### v0.12.0 (2026-12-05: Quick defense, Release D of `PLAN_ARCADE.md`)
+
+- A Defense setting: Play it (default), Quick or Skip. BC's scope of 2026-12-05. A preference: a change applies at the next defense call.
+- Quick: pick Blitz, Cover or Gamble, then time one press on a meter. Blitz sacks, Cover swats, Gamble picks or swats but a miss gives the receiver a step.
+- Skip: the other team's drive is simulated and shown as one line, saved at once. A drive cannot run past the clock.
+- Fixed for Quick game too: Title and Continue after their drive no longer undoes it, and a late drive can no longer score in the last seconds.
+- Bots: Quick gives the computer 86 percent of its Play it points in 7 on 7 and 75 percent in 11 on 11. Skip roughly halves the plays a game. Quick saves only about 10 percent of live defense time. The meter windows are tight (0.08 to 0.12 s): BC to judge by hand.
 
 ### v0.11.0 (2026-12-05: Arcade rules, Release C of `PLAN_ARCADE.md`)
 
@@ -168,9 +176,10 @@ Updated 2026-12-05 for v0.11.0. BC decides the order.
 
 ## Now
 
+- Fix: `tests/model_check.gd` in-game ball checks are flaky (found at the v0.12.0 gate, also on v0.11.0 code: fails 2 runs in 3). The seeded game does not repeat, and one run shows a handoff slide of 0.58 a frame against the 0.40 limit. Make the game part repeat and fix the slide.
 - Arcade plan (BC, 2026-12-04): a full review by four agents (movement, pace and rules, bot data, outside research) led to `PLAN_ARCADE.md`: Release A snappy movement, B less waiting, C Arcade rules, D Quick defense, E big moments. BC said "Yes, start A". v0.8.0 is Release A.
 - Camera views (BC, 2026-12-04): "I want multiple camera angles, side and from behind the offence". BC picked two views, Behind your team (today) and Side view, switched in Settings and with an in-game key. Ships as v0.8.1 after v0.8.0.
-- Release B shipped in v0.10.0, Release C in v0.11.0. Next: Release D, Quick defense (`PLAN_ARCADE.md`). It touches pillar 1, so BC decides.
+- Release B shipped in v0.10.0, Release C in v0.11.0, Release D in v0.12.0. Next: Release E, big moments (`PLAN_ARCADE.md`, no pillar changes). BC picks the order of its five pieces.
 - New player look (BC, 2026-12-04): "we need better images and animation. I dont like how the players look currently". BC picked style B, cartoon, from three pictures, and approved its style block. Front, side and back look views are made (`art_src/players/`). Next: Shipped in v0.9.0. Later: a forward dive tackle clip and a push clip for blocks. Plan in `CHARACTER_SPEC.md`.
 - Small fix from the v0.9.0 fake player: after Restart or Continue mid-throw, the QB finishes the last third of a second of the throw clip at the new spot. Looks only. Cut the shot clip when `reset_play` clears `throw_t` (`scripts/player_model.gd`).
 - Shelf card picture (BC, 2026-12-05): option A, a pass in the air with the new players.
