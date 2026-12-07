@@ -1,8 +1,16 @@
 # Tiny Titans Football: backlog
 
-Updated 2026-12-06 for v0.13.0. BC decides the order.
+Updated 2026-12-06 for v0.14.0. BC decides the order.
 
 ## Done
+
+### v0.14.0 (2026-12-06: truck, guided first game, timing by difficulty, Release F of `PLAN_ARCADE.md`)
+
+- BC's scope of 2026-12-05, built in three pieces plus a merge and review fixes (`briefs/v0.14.0/`).
+- The truck: Juke with the stick toward a tackler close ahead runs through him. A break chance by team power, a higher fumble chance on a fail, ready again 3 s after. The button reads Truck when a press would truck. A sideways or neutral stick still jukes.
+- A guided first game: a new slot is offered three short plays (throw, run, tackle) before its first game, or two when the player will not play defense. New save field `basics`. Skip goes straight to the game. The guide never counts.
+- Timing by difficulty: Easy widens the Quick defense windows and the kick meters 1.5 times, Hard narrows them to 0.85. Normal is unchanged.
+- Bots (seed 101, 12 games): plain scores equal v0.13.0. `--truck`: side 0 41.2 points a game in 7 on 7 (38.2 plain), 22.8 in 11 on 11 (22.5). Quick defense, the computer's points: 7 on 7 Easy 20.2, Normal 34.0, Hard 33.2. 11 on 11 Easy 6.5, Normal 11.5, Hard 17.8.
 
 ### v0.13.0 (2026-12-06: polish from the second review)
 
@@ -186,7 +194,13 @@ Updated 2026-12-06 for v0.13.0. BC decides the order.
 
 ## Now
 
-- Next: v0.14.0, Release F of `PLAN_ARCADE.md` (BC's scope, 2026-12-05): the truck move on the Juke button, a guided first game of three plays and timing windows by difficulty. Briefs in `briefs/v0.14.0/`. BC says go before the build starts.
+- Next: BC picks. Open from `PLAN_ARCADE.md`: the rest of Release E (hot hands, drag to aim passing, loose balls that bounce). And the decisions waiting on BC below.
+- From v0.14.0, small and open:
+  - A page reload within about 150 ms of Skip on the basics offer loses the Skip: the offer comes back. The browser save is written a moment later. 2.5 s after, it holds.
+  - Quick defense on Hard in 7 on 7: the computer scored 33.2 a game against 34.0 on Normal (seed 101, 12 games). The hit rate falls as it should (39 to 37 percent is noise). A wider run would tell.
+  - Found by the v0.14.0 hacker: `?test=0` and `?test=false` turn the test hooks on, because the kit's `TestBridge.has_flag` only asks whether the key is there. Not new in v0.14.0. A kit change, so BC's yes first (G0.13).
+  - `tests/controller_check.gd` exits 0 even when it prints FAIL. Gates read its output line. A small test fix.
+  - Not seen by a person yet: the truck in Side view, the Truck label on a real controller and on a phone, the guide on a phone.
 - From v0.13.0, small and open:
   - `tests/qol_check.gd` mixes real time and game time (`create_timer` and `Time.get_ticks_msec()` against game steps), so it can fail on a busy PC. A small test fix.
   - The computer's option QB almost never pitches (0.1 a game in 7 on 7). In 11 on 11 three option and read plays average 3.4 to 3.9 yards against 6.3 for all runs. Tune `OPT_KEY_OUT` and `OPT_PITCH_OUT`.
@@ -299,6 +313,10 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 
 ## Decisions from BC
 
+- 2026-12-06 (decision page `2026-12-06-ttf-team-screen-and-pad`), for the release after v0.14.0:
+  - Pick your team screen: "One screen, cards and setup". Team cards on the left with a style word (Strong, Fast, Strongest, Sure hands), Difficulty, Players, Rules and Defense as rows on the right, Practice and Auto pass as toggles, one tip line for the row in focus and a big Play button. A team press selects, Play starts.
+  - Controller button hints in play: "One strip at the bottom". Shown only while a controller is in use, Xbox button icons (A green, B red, X blue, Y yellow, RT and LT), the words follow the moment (Snap, Juke or Truck, Dive, Audible, Sprint, Burst).
+  - Tackle animation (BC: "it doesnt look like getting tackled, its too cartoon", "it should be a diving animation, not a cartoon falling animation"): replace the knock-down clip on a tackle with a dive. BC: "Both dive": the tackler dives into the carrier and the carrier goes down forward.
 - 2026-12-05: Release C, Arcade rules. A Rules setting, Classic or Arcade, Classic stays the default. Arcade: 20 yard first downs and no kickoffs (the receiving team starts at its own 25). Not taken: two-point try from the 5, Go for 3, catch-up boost. Ships as v0.11.0.
 - 2026-11-22, 8:39 PM: "finish the next change and add the rest to backlog when i have enough tokens to finish". v0.7.0 ships with Quick game. Everything else waits in Next. Yes to cloning game-signing for this APK.
 - 2026-11-22, 7:57 PM: "cut down the scope to only 1 hour". Picked Quick game mode to ship with the kit update. The other ideas move to later releases.
@@ -330,6 +348,20 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 - 2026-11-15: Claude picks the quality of life items for v0.3.0 (BC: "use your best judgement").
 - 2026-11-15: v0.3.0 holds the burst button, season mode and the quality of life items together (BC: "move forward with the next release").
 - 2026-11-15: LT is the burst and RT stays hold-to-sprint. BC asked for RT, then kept LT.
+
+## Judgment calls made in v0.14.0
+
+1. The truck needs the stick within 50 degrees of downfield as well as within 35 degrees of the tackler. So a sideways stick always jukes, as BC's scope says.
+2. The break chance is 0.55 on even teams, times the teams' power ratio, a little higher against a defensive back and lower against a lineman, between 0.15 and 0.80.
+3. One move at a time: a Juke press during a juke or a truck does nothing. A dive ends a truck.
+4. While the button reads Truck, the first-game hint is the truck hint. It retires only after it was seen.
+5. The guide plays against the team of the game to come. It has a tackle step only when the player will play defense (Play it).
+6. In the tackle step the player's teammates hold 2 yards off for 5 s and the carrier runs at 80 percent, so the player makes the tackle.
+7. A step missed three times ends as "Good enough" and the guide moves on. No one gets stuck.
+8. Title or a reload in the guide brings the offer back next time. Restart after the last step starts the real game.
+9. The bug report names a guide game "Practice".
+10. The computer's kicks keep their timing on every level. Only the player's windows change.
+11. The `--truck` bot raises 7 on 7 points by about 8 percent. Real players will truck less well than a bot. Not tuned.
 
 ## Decisions waiting on BC (from the second review, 2026-12-05)
 
