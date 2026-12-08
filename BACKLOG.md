@@ -1,8 +1,16 @@
 # Tiny Titans Football: backlog
 
-Updated 2026-12-06 for v0.14.0. BC decides the order.
+Updated 2026-12-06 for v0.15.0. BC decides the order.
 
 ## Done
+
+### v0.15.0 (2026-12-06: the team screen, the controller strip and tackles where both dive)
+
+- BC's picks of 2026-12-06 (decision page `2026-12-06-ttf-team-screen-and-pad`), built in three pieces plus a merge (`briefs/v0.15.0/`).
+- The team screen: team cards with a style word, the setup rows beside them, one tip line and a Play button. A press selects, Play starts. A controller picks with A, A.
+- The controller strip: Xbox button icons at the bottom with what each button does now, only with a controller and only in play.
+- Tackles where both dive: the tackler and the carrier dive forward and land face down. The Dive press uses the same forward dive. Built in code: the model has no forward dive clip.
+- No gameplay change: plain bot runs equal v0.14.0 line for line.
 
 ### v0.14.0 (2026-12-06: truck, guided first game, timing by difficulty, Release F of `PLAN_ARCADE.md`)
 
@@ -195,6 +203,10 @@ Updated 2026-12-06 for v0.14.0. BC decides the order.
 ## Now
 
 - Next: BC picks. Open from `PLAN_ARCADE.md`: the rest of Release E (hot hands, drag to aim passing, loose balls that bounce). And the decisions waiting on BC below.
+- From v0.15.0, cut to fit two hours (BC, 2026-12-07: "make it smaller, you have 2 hours"), small and open:
+  - The speedrunner and hacker did not run on v0.15.0. Run them on the next release.
+  - Brief 05 sections 3 and 4: checks for a nearly still carrier, the strip's fit at 667 x 375 and Text size Large, and a real banner over the strip. Enter on the team screen's Back should go back. The strip's letters use the fallback font, not the game's. In the audible list a remapped Y onto A, B or X shows the same button twice.
+  - A tackled carrier's hand can reach 0.12 past the sideline (the body is shifted only for the tackler).
 - From v0.14.0, small and open:
   - A page reload within about 150 ms of Skip on the basics offer loses the Skip: the offer comes back. The browser save is written a moment later. 2.5 s after, it holds.
   - Quick defense on Hard in 7 on 7: the computer scored 33.2 a game against 34.0 on Normal (seed 101, 12 games). The hit rate falls as it should (39 to 37 percent is noise). A wider run would tell.
@@ -316,7 +328,7 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 - 2026-12-06 (decision page `2026-12-06-ttf-team-screen-and-pad`), for the release after v0.14.0:
   - Pick your team screen: "One screen, cards and setup". Team cards on the left with a style word (Strong, Fast, Strongest, Sure hands), Difficulty, Players, Rules and Defense as rows on the right, Practice and Auto pass as toggles, one tip line for the row in focus and a big Play button. A team press selects, Play starts.
   - Controller button hints in play: "One strip at the bottom". Shown only while a controller is in use, Xbox button icons (A green, B red, X blue, Y yellow, RT and LT), the words follow the moment (Snap, Juke or Truck, Dive, Audible, Sprint, Burst).
-  - Tackle animation (BC: "it doesnt look like getting tackled, its too cartoon", "it should be a diving animation, not a cartoon falling animation"): replace the knock-down clip on a tackle with a dive. BC: "Both dive": the tackler dives into the carrier and the carrier goes down forward.
+  - Tackle animation (BC: "it doesnt look like getting tackled, its too cartoon", "it should be a diving animation, not a cartoon falling animation"): replace the knock-down clip on a tackle with a dive. BC: "Both dive": the tackler dives into the carrier and the carrier goes down forward. The model has no forward dive clip, so v0.15.0 builds the forward dive in code (a held frame, pitched forward to lie face down), also for the Dive press. BC saw the tackle picture strips on 2026-12-06: "Looks good".
 - 2026-12-05: Release C, Arcade rules. A Rules setting, Classic or Arcade, Classic stays the default. Arcade: 20 yard first downs and no kickoffs (the receiving team starts at its own 25). Not taken: two-point try from the 5, Go for 3, catch-up boost. Ships as v0.11.0.
 - 2026-11-22, 8:39 PM: "finish the next change and add the rest to backlog when i have enough tokens to finish". v0.7.0 ships with Quick game. Everything else waits in Next. Yes to cloning game-signing for this APK.
 - 2026-11-22, 7:57 PM: "cut down the scope to only 1 hour". Picked Quick game mode to ship with the kit update. The other ideas move to later releases.
@@ -362,6 +374,19 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 9. The bug report names a guide game "Practice".
 10. The computer's kicks keep their timing on every level. Only the player's windows change.
 11. The `--truck` bot raises 7 on 7 points by about 8 percent. Real players will truck less well than a bot. Not tuned.
+
+## Judgment calls made in v0.15.0
+
+1. A team press selects and Play starts. A double click on a card also starts. On the team screen Start plays (it went back before). B, Esc and View go back.
+2. In a season the button reads "Play", since the season screen after it has its own Play week button.
+3. The team screen opens on the team picked last this session, else the season's team.
+4. The Players tips: "7 on 7: fewer players, more room to run" and "11 on 11: full teams on a crowded field".
+5. The strip shows Audible and Hot route in a first game, because they work, though the first-game hints leave them out.
+6. The strip has no Off setting. It only shows with a controller and only in play.
+7. The pass buttons and RB Hot route always show A, B, X, Y and RB: they are not in Change controls.
+8. The forward dive is built in code from a held frame of the dive clip, tipped onto the front. A new tackle clip would need a download on BC's account.
+9. On a tackle the tackler's model shifts up to 1 yard so the two bodies lie side by side. His player and the ball spot do not move.
+10. Players still slide up to a yard after contact, as before. Stopping it would change bot games.
 
 ## Decisions waiting on BC (from the second review, 2026-12-05)
 
