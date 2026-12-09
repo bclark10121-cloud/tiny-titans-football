@@ -1,8 +1,17 @@
 # Tiny Titans Football: backlog
 
-Updated 2026-12-06 for v0.15.0. BC decides the order.
+Updated 2026-12-08 for v0.16.0. BC decides the order.
 
 ## Done
+
+### v0.16.0 (2026-12-08: cleanup and kickoff lanes)
+
+- BC's pick of 2026-12-08: "Cleanup", the items cut from v0.15.0 plus small open fixes, with the speedrunner and hacker run this time. Then BC added lanes on kickoffs and less bunching. Four pieces (`briefs/v0.16.0/`).
+- Kickoff lanes: the cover team runs down in lanes spread across the field and closes in near the ball. The two outside men keep contain and the kicker stays back as the safety. The return team sets a spread wall. On every play the chasers past the nearest two take angles, not one line at the carrier.
+- Tackles at the sideline: a tackled carrier's body stays inside the lines. Restart or Continue mid-throw or mid-kick no longer finishes the clip at the new spot.
+- The controller strip: the game's own font, Cancel always wins in the audible list, and checks at the small screen and the larger text sizes. Enter on the team screen's Back goes back.
+- Tests: `controller_check` fails loudly, `qol_check` no longer fails on a busy PC, `basics_check` checks the Skip save.
+- Bots (seed 101, 12 games): pieces A to C equal v0.15.0 line for line. With the lanes, 1 s after a kickoff catch the largest group within 3 yards fell from 4.8 to 2.3 players in 11 on 11 and from 3.3 to 1.6 in 7 on 7.
 
 ### v0.15.0 (2026-12-06: the team screen, the controller strip and tackles where both dive)
 
@@ -203,18 +212,20 @@ Updated 2026-12-06 for v0.15.0. BC decides the order.
 ## Now
 
 - Next: BC picks. Open from `PLAN_ARCADE.md`: the rest of Release E (hot hands, drag to aim passing, loose balls that bounce). And the decisions waiting on BC below.
-- From v0.15.0, cut to fit two hours (BC, 2026-12-07: "make it smaller, you have 2 hours"), small and open:
-  - The speedrunner and hacker did not run on v0.15.0. Run them on the next release.
-  - Brief 05 sections 3 and 4: checks for a nearly still carrier, the strip's fit at 667 x 375 and Text size Large, and a real banner over the strip. Enter on the team screen's Back should go back. The strip's letters use the fallback font, not the game's. In the audible list a remapped Y onto A, B or X shows the same button twice.
-  - A tackled carrier's hand can reach 0.12 past the sideline (the body is shifted only for the tackler).
+- From v0.16.0, small and open:
+  - The end zone back line is not tested for a tackled carrier's body (only the sidelines are).
+  - From the v0.16.0 review: the pursuit angles show no measured change on scrimmage plays at 1 s. `lanes_check` has no 2 s before numbers and runs Classic only. It does not check contain or the kicker as safety.
+  - From the v0.16.0 review: the strip and pad now ask for the Label theme font, but the game sets no theme font, so it is the same default font as before. A real game font would need a theme.
+  - The lanes raise Arcade scoring a little. Over seeds 101, 202 and 303 (36 games each): 11 on 11 Arcade 34.8 to 37.7 points a game (+8 percent), 7 on 7 Arcade 81.4 to 89.5 (+10 percent), 7 on 7 Arcade return yards 20.2 to 24.3 (+20 percent). Seed 101 Classic: 7 on 7 79.9 to 85.1, 11 on 11 42.8 to 42.3. Not tuned further.
+  - Not seen by a person yet: the kickoff lanes on a real return you play, and the pursuit angles from the Side view.
+  - Should fix, found by the v0.16.0 hacker (2 of 2, not new in v0.16.0): a save from a newer build loads as a fresh 0-0 slot and nothing played there is saved. The kit store refuses to overwrite it, as it should, but main.gd never reads `store.newer_file`, so the player sees no message. Show "This save comes from a newer version" and block the slot.
+  - Notes from the v0.16.0 hacker: achievements can be added by editing the save (`ach` and `stats` are capped, not checked; personal records only). The debug code pad has no lockout or try limit (a kit matter, BC's yes first).
 - From v0.14.0, small and open:
-  - A page reload within about 150 ms of Skip on the basics offer loses the Skip: the offer comes back. The browser save is written a moment later. 2.5 s after, it holds.
+  - Done in v0.16.0: Skip on the basics offer was lost after a reload in the browser (found by the speedrunner, 5 of 5). Godot dropped the sync of the second write in the same frame. Fixed with a trailing sync 0.5 s and 2 s after any save. Left: a reload within about 0.5 s of a save can still lose it.
   - Quick defense on Hard in 7 on 7: the computer scored 33.2 a game against 34.0 on Normal (seed 101, 12 games). The hit rate falls as it should (39 to 37 percent is noise). A wider run would tell.
   - Found by the v0.14.0 hacker: `?test=0` and `?test=false` turn the test hooks on, because the kit's `TestBridge.has_flag` only asks whether the key is there. Not new in v0.14.0. A kit change, so BC's yes first (G0.13).
-  - `tests/controller_check.gd` exits 0 even when it prints FAIL. Gates read its output line. A small test fix.
   - Not seen by a person yet: the truck in Side view, the Truck label on a real controller and on a phone, the guide on a phone.
 - From v0.13.0, small and open:
-  - `tests/qol_check.gd` mixes real time and game time (`create_timer` and `Time.get_ticks_msec()` against game steps), so it can fail on a busy PC. A small test fix.
   - The computer's option QB almost never pitches (0.1 a game in 7 on 7). In 11 on 11 three option and read plays average 3.4 to 3.9 yards against 6.3 for all runs. Tune `OPT_KEY_OUT` and `OPT_PITCH_OUT`.
   - Arcade 11 on 11 still punts 4.9 times a game against 1.9 in Classic. Brief 04 aimed for no more than Classic.
   - Quick defense in 11 on 11 now holds the computer to 57 percent of its Play it points (75 percent in v0.12.0), because Play it scoring rose.
@@ -226,7 +237,6 @@ Updated 2026-12-06 for v0.15.0. BC decides the order.
 - Camera views (BC, 2026-12-04): "I want multiple camera angles, side and from behind the offence". BC picked two views, Behind your team (today) and Side view, switched in Settings and with an in-game key. Ships as v0.8.1 after v0.8.0.
 - Release B shipped in v0.10.0, Release C in v0.11.0, Release D in v0.12.0. v0.13.0 shipped the juice from Release E (item 2). The rest of Release E waits: hot hands, drag to aim passing and loose balls that bounce.
 - New player look (BC, 2026-12-04): "we need better images and animation. I dont like how the players look currently". BC picked style B, cartoon, from three pictures, and approved its style block. Front, side and back look views are made (`art_src/players/`). Next: Shipped in v0.9.0. Later: a forward dive tackle clip and a push clip for blocks. Plan in `CHARACTER_SPEC.md`.
-- Small fix from the v0.9.0 fake player: after Restart or Continue mid-throw, the QB finishes the last third of a second of the throw clip at the new spot. Looks only. Cut the shot clip when `reset_play` clears `throw_t` (`scripts/player_model.gd`).
 - Shelf card picture (BC, 2026-12-05): option A, a pass in the air with the new players.
 - Landscape only (BC, 2026-12-04): "this game can be horizontal only, remove vertical gameplay". In v0.8.1.
 - Bot baseline after v0.8.0 (seed 101, 12 games): 7 on 7 60.3 points, 34 percent of snaps 20+ yards. 11 on 11 24.7 points, 17 percent.
@@ -374,6 +384,16 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 9. The bug report names a guide game "Practice".
 10. The computer's kicks keep their timing on every level. Only the player's windows change.
 11. The `--truck` bot raises 7 on 7 points by about 8 percent. Real players will truck less well than a bot. Not tuned.
+
+## Judgment calls made in v0.16.0
+
+1. A cover man leaves his lane within 18 yards of the ball or carrier, not the brief's 12. At 12, 11 on 11 kick returns grew about 25 percent longer.
+2. The two outside cover men stay 2 yards outside the carrier until he passes them, so they turn him in rather than tackle.
+3. The kicker is the safety: 20 yards back, half way to the carrier's x, until the carrier comes near.
+4. On punts every cover man gets a lane. The gunners end up as the outside contain men.
+5. A tackled carrier's body moves in at most half a yard. At 0.2 yards from a sideline the two bodies end 0.49 apart, not 0.6: the tackler's 1 yard cap holds.
+6. In the audible list Cancel wins when it shares a button with a pick. The strip drops that button from Pick.
+7. Enter on the team screen's Back goes back. Start still plays.
 
 ## Judgment calls made in v0.15.0
 
