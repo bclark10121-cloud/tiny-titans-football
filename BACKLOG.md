@@ -1,6 +1,6 @@
 # Tiny Titans Football: backlog
 
-Updated 2026-12-11 for v0.17.0. BC decides the order.
+Updated 2026-12-11 for v0.17.0. BC decides the order. The Game Shelf card picture is a pass in the air from 2026-12-11 (BC: "you can choose the shelf pictures this time").
 
 ## Done
 
