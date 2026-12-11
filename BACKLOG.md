@@ -1,8 +1,17 @@
 # Tiny Titans Football: backlog
 
-Updated 2026-12-08 for v0.16.0. BC decides the order.
+Updated 2026-12-11 for v0.17.0. BC decides the order.
 
 ## Done
+
+### v0.17.0 (2026-12-11: aim passing, the hot read and the newer save message)
+
+- BC's pick of 2026-12-09: "go in your suggested order". Drag to aim passing (Release E item 4, idea 16) plus the newer save message the v0.16.0 hacker found. Two pieces (`briefs/v0.17.0/`).
+- Aim passing: Settings "Passing" is Buttons, Aim or Auto (replaces the Auto pass toggle, an old Auto pass On becomes Auto). Drag back on the field to aim, let go to throw. The right stick aims and RB throws on a controller. A dotted white arc and a gold ring show the landing spot. Receivers within 8 yards run to it.
+- The hot read (BC added on 2026-12-09): every pass play marks one quick throw for when the QB is in trouble. His route is red on the play card. Before the snap, a red dotted route and ring show on the field and his tag reads HOT. In 7 on 7 the back is the hot read on most plays.
+- A save from a newer build: a note at the title, play blocked in that slot, the slot list says Newer version, the file is never written.
+- Bots (seed 101): plain runs equal v0.16.0 line for line. Aim completion 56.8 percent in 7 on 7 (Buttons 79.8), 57.0 in 11 on 11 (Buttons 60.0).
+- The fresh review found a throw under the Menu, a stale touch aim after a pause, an unwanted hold lob in Aim and receivers who stopped blocking after an aimed catch. All fixed before release.
 
 ### v0.16.0 (2026-12-08: cleanup and kickoff lanes)
 
@@ -212,13 +221,24 @@ Updated 2026-12-08 for v0.16.0. BC decides the order.
 ## Now
 
 - Next: BC picks. Open from `PLAN_ARCADE.md`: the rest of Release E (hot hands, drag to aim passing, loose balls that bounce). And the decisions waiting on BC below.
+- From v0.17.0, small and open:
+  - Next in `PLAN_ARCADE.md` Release E: hot hands, then loose balls that bounce (BC's order of 2026-12-09).
+  - Not seen by a person yet: aim passing on a real phone (the ring must not flicker, the left stick while the right hand aims), and the arc from the Side view.
+  - The newer save note shows a blank line between its two sentences.
+  - The kit toast fills a parent of size 0 and can open off screen in every game. TTF sets the anchors from the game side for the newer save note. Achievement toasts may not show. A kit fix needs BC's yes (G0.13).
+  - Aim is harder than Buttons in 7 on 7 (56.8 against 79.8 percent for the bots). Not tuned: BC to judge by hand.
+  - From the v0.17.0 review: in Buttons, a touch held on a receiver across the Menu loses its release, so the 0.7 s lob can fire after the Menu closes. Not new.
+  - From the v0.17.0 review: Load code in the slot list refreshes the list in the kit and wipes the Newer version mark until the list opens again.
+  - The hot read tag keeps the yellow tag colour. Only the text says HOT (the colour lives in `player.gd`).
+  - Desktop Godot checks share one settings file. Two checks at once, or a killed check, can leave a setting changed (Defense on Skip broke two checks in the 0.17.0 gate). Run the checks one at a time or give each its own user dir.
+  - Change controls does not list Aim throw (RB and the pass buttons are not remappable).
+  - The kit's `sync_common.sh --check` fails on every Windows checkout with `core.autocrlf` true: the lock hashes LF files. All 85 files match with line endings ignored. A kit fix needs BC's yes.
 - From v0.16.0, small and open:
   - The end zone back line is not tested for a tackled carrier's body (only the sidelines are).
   - From the v0.16.0 review: the pursuit angles show no measured change on scrimmage plays at 1 s. `lanes_check` has no 2 s before numbers and runs Classic only. It does not check contain or the kicker as safety.
   - From the v0.16.0 review: the strip and pad now ask for the Label theme font, but the game sets no theme font, so it is the same default font as before. A real game font would need a theme.
   - The lanes raise Arcade scoring a little. Over seeds 101, 202 and 303 (36 games each): 11 on 11 Arcade 34.8 to 37.7 points a game (+8 percent), 7 on 7 Arcade 81.4 to 89.5 (+10 percent), 7 on 7 Arcade return yards 20.2 to 24.3 (+20 percent). Seed 101 Classic: 7 on 7 79.9 to 85.1, 11 on 11 42.8 to 42.3. Not tuned further.
   - Not seen by a person yet: the kickoff lanes on a real return you play, and the pursuit angles from the Side view.
-  - Should fix, found by the v0.16.0 hacker (2 of 2, not new in v0.16.0): a save from a newer build loads as a fresh 0-0 slot and nothing played there is saved. The kit store refuses to overwrite it, as it should, but main.gd never reads `store.newer_file`, so the player sees no message. Show "This save comes from a newer version" and block the slot.
   - Notes from the v0.16.0 hacker: achievements can be added by editing the save (`ach` and `stats` are capped, not checked; personal records only). The debug code pad has no lockout or try limit (a kit matter, BC's yes first).
 - From v0.14.0, small and open:
   - Done in v0.16.0: Skip on the basics offer was lost after a reload in the browser (found by the speedrunner, 5 of 5). Godot dropped the sync of the second write in the same frame. Fixed with a trailing sync 0.5 s and 2 s after any save. Left: a reload within about 0.5 s of a save can still lose it.
