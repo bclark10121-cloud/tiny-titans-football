@@ -1,8 +1,16 @@
 # Tiny Titans Football: backlog
 
-Updated 2026-12-15 for v0.18.0. BC decides the order. The Game Shelf card picture is a bullet pass in the air from 2026-12-15 (BC on 2026-12-11: "you can choose the shelf pictures this time").
+Updated 2026-12-15 for v0.19.0. BC decides the order. The Game Shelf card picture is a hot receiver glowing at the line from 2026-12-15 (BC on 2026-12-11: "you can choose the shelf pictures this time").
 
 ## Done
+
+### v0.19.0 (2026-12-15: hot hands)
+
+- BC, 2026-12-15: "Yes, hot hands", `PLAN_ARCADE.md` Release E item 1. One piece (`briefs/v0.19.0/`).
+- A receiver who catches three passes in a row gets hot hands. He glows orange while his team has the ball and catches a little better (8 points on the catch roll) until a pass to him falls incomplete or is picked off.
+- Both teams. A "Hot hands!" callout shows when a receiver turns hot: gold for yours, orange for the computer's.
+- How to play and the game page have a Hot hands line.
+- Bots (seed 101, 12 games, both teams): a receiver turns hot about 3 times a game in 7 on 7 and 2 in 11 on 11. Hot receivers caught 80 percent in 7 on 7. Points did not rise in 7 on 7. With `--hot=off` the games equal v0.18.0 line for line.
 
 ### v0.18.0 (2026-12-15: the bullet pass on a double tap)
 
@@ -229,7 +237,13 @@ Updated 2026-12-15 for v0.18.0. BC decides the order. The Game Shelf card pictur
 
 ## Now
 
-- Next: BC picks. Open from `PLAN_ARCADE.md`: the rest of Release E (hot hands, loose balls that bounce). And the decisions waiting on BC below.
+- Next: BC picks. Open from `PLAN_ARCADE.md`: the last of Release E, loose balls that bounce. And the decisions waiting on BC below.
+- From v0.19.0, small and open:
+  - Not felt by a person yet: whether 8 points on the catch roll feels like a reward, and whether three catches in a row comes too often or too rarely.
+  - The glow is thin on a far receiver in the Side view. A wider line broke the jersey number, so a thicker far glow needs another method (a ground ring or a second pass).
+  - The hot read tag says HOT (red) and hot hands glow orange. Two different things share the word. BC to say if one should be renamed.
+  - From the v0.19.0 review: a "Juked him!" callout within 1.2 s of the catch replaces "Hot hands!".
+  - From the v0.19.0 review: `hands_check` ends runs and sacks with `end_play` instead of playing them. `_glow_tick` sets two shader values every frame even when nobody glows (no allocation, tiny cost).
 - From v0.18.0, small and open:
   - Not felt by a person yet: the 0.2 s wait on a single tap. If a tap feels late, `BULLET_GAP` can drop to about 0.15 s. Below that a double tap gets hard to hit.
   - At a very low frame rate (2 to 4 fps, a headless browser) only one frame falls inside the wait, so a double tap can miss. At 60 fps there are 12 frames.
@@ -407,6 +421,17 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 - 2026-11-15: Claude picks the quality of life items for v0.3.0 (BC: "use your best judgement").
 - 2026-11-15: v0.3.0 holds the burst button, season mode and the quality of life items together (BC: "move forward with the next release").
 - 2026-11-15: LT is the burst and RT stays hold-to-sprint. BC asked for RT, then kept LT.
+
+## Judgment calls made in v0.19.0
+
+1. A streak belongs to one receiver: only passes thrown to him count. Passes to other receivers do not break it.
+2. Hot ends only when a pass to him falls incomplete or is picked off. Runs, sacks, punts and a change of possession keep it, so he can stay hot all game.
+3. An aimed pass counts for the receiver nearest the landing spot, even when he is out of reach.
+4. Both teams get hot hands. The computer QB still picks targets as before, so it does not hunt for its hot receiver.
+5. The bonus is 8 points on the catch roll. The pick chance is unchanged. On an open short pass a hot receiver on a sure-handed team never drops it.
+6. The glow is an orange outline that pulses slowly, steady with Reduce motion. It shows only while his team has the ball, on scrimmage plays, including an interception return. Not on kicks.
+7. Streaks are not saved. Continue starts them at zero.
+8. No sound for turning hot, only the callout.
 
 ## Judgment calls made in v0.18.0
 
