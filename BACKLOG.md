@@ -1,8 +1,17 @@
 # Tiny Titans Football: backlog
 
-Updated 2026-12-11 for v0.17.0. BC decides the order. The Game Shelf card picture is a pass in the air from 2026-12-11 (BC: "you can choose the shelf pictures this time").
+Updated 2026-12-15 for v0.18.0. BC decides the order. The Game Shelf card picture is a bullet pass in the air from 2026-12-15 (BC on 2026-12-11: "you can choose the shelf pictures this time").
 
 ## Done
+
+### v0.18.0 (2026-12-15: the bullet pass on a double tap)
+
+- BC, 2026-12-15: a double tap of a receiver's button throws a faster, lower pass. A single tap keeps today's higher throw. One piece (`briefs/v0.18.0/`).
+- A, B, X, Y and keys 1 to 4: tap to throw, double tap for the bullet, hold for a lob. The bullet flies about 20 percent faster than the tap and about half as high, and it is a little harder to catch.
+- A tap now waits 0.2 s after the release before its pass leaves, so the game can tell a tap from a double tap. The bullet leaves on the second press. A hold still lobs at once.
+- Touch, a tap on a receiver, Aim's drag and RB throw and Auto pass are unchanged. The computer QB is unchanged.
+- How to play and the game page's Keyboard and Controller lines say tap, double tap and hold.
+- Bots (seed 101, 12 games, side 0): 7 on 7 completion 77.3 percent plain, 72.9 bullet. 11 on 11 61.5 plain, 60.1 bullet. Plain runs equal v0.17.0 line for line.
 
 ### v0.17.0 (2026-12-11: aim passing, the hot read and the newer save message)
 
@@ -220,7 +229,15 @@ Updated 2026-12-11 for v0.17.0. BC decides the order. The Game Shelf card pictur
 
 ## Now
 
-- Next: BC picks. Open from `PLAN_ARCADE.md`: the rest of Release E (hot hands, drag to aim passing, loose balls that bounce). And the decisions waiting on BC below.
+- Next: BC picks. Open from `PLAN_ARCADE.md`: the rest of Release E (hot hands, loose balls that bounce). And the decisions waiting on BC below.
+- From v0.18.0, small and open:
+  - Not felt by a person yet: the 0.2 s wait on a single tap. If a tap feels late, `BULLET_GAP` can drop to about 0.15 s. Below that a double tap gets hard to hit.
+  - At a very low frame rate (2 to 4 fps, a headless browser) only one frame falls inside the wait, so a double tap can miss. At 60 fps there are 12 frames.
+  - Touch has no bullet. A double tap on a touch throw button throws the plain pass. BC to say if touch should get one.
+  - How to play at Larger text on a 667 x 375 phone: the panel is about 1180 wide in a 1024 wide canvas (two 560 px columns). The same in v0.17.0. Found by the v0.18.0 builder, not fixed.
+  - From the v0.18.0 review: `bullet_check` has no case for crossing the line, the turn card, the debug menu or a hit stop during the tap's wait. The code handles all four.
+  - From the v0.18.0 review: `web_test.py` waits 350 ms after the tap on 2. At 2 to 4 fps that can be one frame, so the pass may leave from a moving QB. Waiting for the ball to leave the hands would be exact.
+  - From the v0.18.0 review: a double tap made wholly inside a hit stop counts as one tap. Rare, since the QB seldom holds the ball in a hit stop.
 - From v0.17.0, small and open:
   - Next in `PLAN_ARCADE.md` Release E: hot hands, then loose balls that bounce (BC's order of 2026-12-09).
   - Not seen by a person yet: aim passing on a real phone (the ring must not flicker, the left stick while the right hand aims), and the arc from the Side view.
@@ -390,6 +407,16 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 - 2026-11-15: Claude picks the quality of life items for v0.3.0 (BC: "use your best judgement").
 - 2026-11-15: v0.3.0 holds the burst button, season mode and the quality of life items together (BC: "move forward with the next release").
 - 2026-11-15: LT is the burst and RT stays hold-to-sprint. BC asked for RT, then kept LT.
+
+## Judgment calls made in v0.18.0
+
+1. A single tap waits `BULLET_GAP` 0.20 s after the release before the plain pass leaves. Without a wait the game cannot tell a tap from the first half of a double tap.
+2. A double tap throws on the second press, not its release, so the bullet feels instant.
+3. The bullet: flight 0.75 of the base time (the tap is 0.92), arc 0.4 plus 0.03 a yard (the tap is 0.8 plus 0.07), catch roll 0.05 lower, pick chance the same as the tap. The throw click is a little higher.
+4. Another receiver's button pressed in the wait throws the first receiver's plain pass at once. The second press does nothing more.
+5. Keys 1 to 4 get the double tap too. They share the controller's pass actions.
+6. Touch throw buttons, a tap on a receiver and Auto pass stay as they were. Aim keeps the double tap on A, B, X and Y.
+7. The controller strip keeps "Throw". The first-game hints are unchanged.
 
 ## Judgment calls made in v0.14.0
 
