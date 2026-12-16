@@ -1,8 +1,19 @@
 # Tiny Titans Football: backlog
 
-Updated 2026-12-15 for v0.19.0. BC decides the order. The Game Shelf card picture is a hot receiver glowing at the line from 2026-12-15 (BC on 2026-12-11: "you can choose the shelf pictures this time").
+Updated 2026-12-15 for v0.20.0. BC decides the order. The Game Shelf card picture is a loose ball with a defender diving at it from 2026-12-15 (BC on 2026-12-11: "you can choose the shelf pictures this time").
 
 ## Done
+
+### v0.20.0 (2026-12-15: loose balls that bounce)
+
+- BC, 2026-12-15: "Yes, loose balls", `PLAN_ARCADE.md` Release E item 5. One piece (`briefs/v0.20.0/`). Release E is done.
+- A fumble pops out and bounces 2 to 4 times in odd directions, then rolls. A kick that nobody fields bounces on the way it flew. A dark disc under the ball shows how high it is.
+- Run over a low ball to scoop it up and keep running. A fast ball is harder to grab and can be bobbled away. Dive on it (X) to fall on it for sure: the play ends where you land.
+- Anyone can get it, either team. If your man is down or far away when the ball comes loose, you switch to your man nearest the ball. Dive and Switch work on offense too while the ball is loose. A hint shows how.
+- The computer sends three men a side at the ball and the rest wait 5 yards off. Its men react after 0.85 to 1.25 s, so a loose ball lasts about 1 s and you get a real chance at it.
+- Kicks: a bounce into the end zone is a touchback. A punt the kicking team picks up is downed for the other team at that spot.
+- How to play and the game page have a loose ball line.
+- Bots with ten times the fumbles (seed 101, 12 games): a loose ball lasts about 1.05 s and rolls about 4.7 yards. Most are scooped. With `--loose=off` the games equal v0.19.0 line for line.
 
 ### v0.19.0 (2026-12-15: hot hands)
 
@@ -237,7 +248,15 @@ Updated 2026-12-15 for v0.19.0. BC decides the order. The Game Shelf card pictur
 
 ## Now
 
-- Next: BC picks. Open from `PLAN_ARCADE.md`: the last of Release E, loose balls that bounce. And the decisions waiting on BC below.
+- Next: BC picks. `PLAN_ARCADE.md` is done (Releases A to F). Open: dynamic difficulty (brief written, `briefs/v0.7.0/03_dynamic_difficulty.md`), penalties (idea 1), the 7 on 7 playbook (idea 13), Dynasty mode (rules banked on `ttf-dynasty-rules`) and the decisions waiting on BC below.
+- From v0.20.0, small and open:
+  - Not felt by a person yet: whether a 1 s scramble feels right, whether the computer's 0.85 to 1.25 s reaction is too kind, and whether the hint and the Switch to the nearest man help on a phone and a controller.
+  - The team that fumbled gets the ball back less often than in v0.19.0: over seeds 101 to 103, 7 on 7 23.8 against 34.7 percent and 11 on 11 31.9 against 35.4 percent. Real football is about half. Defenders pursue the carrier, so they are nearest when it pops out.
+  - Loose balls never go out of bounds: at the edge of the field they stop. A fumble at the sideline can jump about a yard inward when it pops.
+  - A kickoff the kicking team recovers is still a live ball it can run with. Real rules let it keep the ball but not advance.
+  - From the v0.20.0 review: after a Switch while loose, the man the person leaves is ready to grab at once (he drew no reaction time). The computer's dive roll comes once a frame, so its timing moves a little with the frame rate (the ball's path does not). `loose_nums.near` is unused while loose balls are on.
+  - The ball now draws in the transparent pass in every state, so the disc never covers it. Not seen in a real browser or on a phone yet.
+  - Seed 101 never rolled a punt into the end zone or had the kicking team down one. Those rules are proven by `loose_check` only.
 - From v0.19.0, small and open:
   - Not felt by a person yet: whether 8 points on the catch roll feels like a reward, and whether three catches in a row comes too often or too rarely.
   - The glow is thin on a far receiver in the Side view. A wider line broke the jersey number, so a thicker far glow needs another method (a ground ring or a second pass).
@@ -253,7 +272,7 @@ Updated 2026-12-15 for v0.19.0. BC decides the order. The Game Shelf card pictur
   - From the v0.18.0 review: `web_test.py` waits 350 ms after the tap on 2. At 2 to 4 fps that can be one frame, so the pass may leave from a moving QB. Waiting for the ball to leave the hands would be exact.
   - From the v0.18.0 review: a double tap made wholly inside a hit stop counts as one tap. Rare, since the QB seldom holds the ball in a hit stop.
 - From v0.17.0, small and open:
-  - Next in `PLAN_ARCADE.md` Release E: hot hands, then loose balls that bounce (BC's order of 2026-12-09).
+  - Next in `PLAN_ARCADE.md` Release E: hot hands, then loose balls that bounce (BC's order of 2026-12-09). Both shipped (v0.19.0, v0.20.0).
   - Not seen by a person yet: aim passing on a real phone (the ring must not flicker, the left stick while the right hand aims), and the arc from the Side view.
   - The newer save note shows a blank line between its two sentences.
   - The kit toast fills a parent of size 0 and can open off screen in every game. TTF sets the anchors from the game side for the newer save note. Achievement toasts may not show. A kit fix needs BC's yes (G0.13).
@@ -286,7 +305,7 @@ Updated 2026-12-15 for v0.19.0. BC decides the order. The Game Shelf card pictur
   - Not heard or seen by a person yet: the sound pitches in a browser, the juke hop in Side view, the score pop, touch hints on a real phone.
 - Arcade plan (BC, 2026-12-04): a full review by four agents (movement, pace and rules, bot data, outside research) led to `PLAN_ARCADE.md`: Release A snappy movement, B less waiting, C Arcade rules, D Quick defense, E big moments. BC said "Yes, start A". v0.8.0 is Release A.
 - Camera views (BC, 2026-12-04): "I want multiple camera angles, side and from behind the offence". BC picked two views, Behind your team (today) and Side view, switched in Settings and with an in-game key. Ships as v0.8.1 after v0.8.0.
-- Release B shipped in v0.10.0, Release C in v0.11.0, Release D in v0.12.0. v0.13.0 shipped the juice from Release E (item 2). The rest of Release E waits: hot hands, drag to aim passing and loose balls that bounce.
+- Release B shipped in v0.10.0, Release C in v0.11.0, Release D in v0.12.0. v0.13.0 shipped the juice from Release E (item 2). The rest of Release E shipped later: drag to aim passing in v0.17.0, hot hands in v0.19.0 and loose balls in v0.20.0.
 - New player look (BC, 2026-12-04): "we need better images and animation. I dont like how the players look currently". BC picked style B, cartoon, from three pictures, and approved its style block. Front, side and back look views are made (`art_src/players/`). Next: Shipped in v0.9.0. Later: a forward dive tackle clip and a push clip for blocks. Plan in `CHARACTER_SPEC.md`.
 - Shelf card picture (BC, 2026-12-05): option A, a pass in the air with the new players.
 - Landscape only (BC, 2026-12-04): "this game can be horizontal only, remove vertical gameplay". In v0.8.1.
@@ -421,6 +440,19 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 - 2026-11-15: Claude picks the quality of life items for v0.3.0 (BC: "use your best judgement").
 - 2026-11-15: v0.3.0 holds the burst button, season mode and the quality of life items together (BC: "move forward with the next release").
 - 2026-11-15: LT is the burst and RT stays hold-to-sprint. BC asked for RT, then kept LT.
+
+## Judgment calls made in v0.20.0
+
+1. A dive that reaches the ball always gets it and ends the play where he lands. A scoop is a roll (0.85 for a slow ball down to 0.35 for a fast one, times the team's hands) and keeps the play live. A miss bobbles the ball away.
+2. The computer's men wait a reaction time of 0.85 to 1.25 s before they may grab. The person's man waits only 0.25 s. Without it the computer took the ball in 0.6 s and a person never got a chance.
+3. The computer sends three men a side at the ball. The rest stop 5 yards off, ready to block.
+4. At the fumble, control moves to the person's man nearest the ball when his man is down, stunned, in a block or more than 6 yards away. With no man controlled (Quick defense, Auto pass) the computer plays it.
+5. While loose, A is Switch (as on defense), so A does not sprint. RT and Shift still sprint.
+6. The dive aims at the ball unless the stick points more than 45 degrees away.
+7. Loose balls stay inside the field. No out of bounds rule for them.
+8. Kicks nobody has held: into the end zone is a touchback, and a punt the kicking team gets is downed for the other team. A kickoff the kicking team recovers stays live.
+9. The ball draws in the transparent pass in every state, so its disc never covers it.
+10. No new sound: a quiet thud on each bounce from the hit sound, a click on a bobble.
 
 ## Judgment calls made in v0.19.0
 
