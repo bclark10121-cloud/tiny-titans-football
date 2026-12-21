@@ -130,7 +130,7 @@ Updated 2026-12-15 for v0.20.0. BC decides the order. The Game Shelf card pictur
 
 ### v0.7.0 (2026-11-22: Quick game and the kit update)
 
-- Quick game mode (idea 19, from the Retro Bowl review, BC's pick for the one-hour scope). Offense only. Your drives start at your own 25. The other team's drives are simulated and shown as one line. Two halves, no kickoffs, no punts played, a tie stands. About 5 minutes at the default quarter length (measured in v0.13.0: four 2 minute quarters, 9 to 10 real minutes).
+- Quick game mode (idea 19, from the retro football review, BC's pick for the one-hour scope). Offense only. Your drives start at your own 25. The other team's drives are simulated and shown as one line. Two halves, no kickoffs, no punts played, a tie stands. About 5 minutes at the default quarter length (measured in v0.13.0: four 2 minute quarters, 9 to 10 real minutes).
 - Sim this week on the Season screen, with a second press. It counts in the standings only.
 - Shared kit 1.15.0 to 1.27.0. Full screen by default in the browser (G5.11). No 60 frame cap: up to 120 frames a second (G6.20). 1080p and wider screens edge to edge (G6.21).
 - Camera, turning and leaning ease the same at 30, 60 and 120 frames a second. New `tests/fps_check.gd`.
@@ -316,13 +316,13 @@ Updated 2026-12-15 for v0.20.0. BC decides the order. The Game Shelf card pictur
   - Good: code-built players and celebrations, Stage 3 music level, upright camera.
   - Needs work (details asked): overall feel of running, passing and tackling.
   - All judgment calls from v0.4.0 to v0.6.0 confirmed.
-- v0.7.0 scope set (BC, 2026-11-22, 7:01 PM): all 12 ideas from the Retro Bowl review, ideas 16 to 27. See Next below.
+- v0.7.0 scope set (BC, 2026-11-22, 7:01 PM): all 12 ideas from the retro football review, ideas 16 to 27. See Next below.
 - Go (BC, 2026-11-22, 7:08 PM): "go" on the v0.7.0 release plan (`PLAN_v0.7.0.md`), with its 13 judgment calls as written. The build is under way, piece 1 first (kit 1.27.0).
 - Scope cut (BC, 2026-11-22, 7:57 PM): v0.7.0 is the kit update plus Quick game mode and Sim this week. See Next below.
 
 ## Next: after v0.7.0 (v0.7.0 shipped 2026-11-22 with the scope BC cut at 7:57 PM: "cut down the scope to only 1 hour")
 
-BC first put all 12 Retro Bowl review ideas in v0.7.0, then cut the release to about one hour of work and picked Quick game mode to go with the kit update.
+BC first put all 12 retro football review ideas in v0.7.0, then cut the release to about one hour of work and picked Quick game mode to go with the kit update.
 
 In v0.7.0:
 
@@ -370,7 +370,7 @@ Open:
 14. Done in v0.13.0. Open receiver colours. Each receiver's button label turns green when open and red when covered. A help for new players.
 15. Done in v0.13.0. Box score at the end of the game: passing and rushing yards, completions and the longest play.
 
-From the Retro Bowl review (2026-11-22). Idea 19 is in v0.7.0. The rest wait for BC's pick. Sizes are estimates.
+From the retro football review (2026-11-22). Idea 19 is in v0.7.0. The rest wait for BC's pick. Sizes are estimates.
 
 16. Drag-to-aim passing (M). A third passing style beside the receiver buttons and Auto pass. Pull back, see the arc, release to throw to a spot ahead of the receiver. The right stick aims on a controller.
 17. Swipe moves and a truck move (S to M). On touch, swipe up or down to juke and forward to dive. A new truck move lowers the shoulder through a tackler, on every device.
@@ -401,7 +401,7 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 ## Not planned
 
 - Real league, team or player names.
-- Anything copied from Maximum Football or another game.
+- Anything copied from another game.
 
 ## Decisions from BC
 
@@ -414,7 +414,7 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 - 2026-11-22, 7:57 PM: "cut down the scope to only 1 hour". Picked Quick game mode to ship with the kit update. The other ideas move to later releases.
 - 2026-11-22, 7:19 PM: decision page picks (https://bclark10121-cloud.github.io/bc-decisions/2026-11-22-tiny-titans-v070/). New teams: Dune City Scorpions, Glacier Point Foxes, Pine Ridge Badgers and Lantern Bay Lobsters. Aim arc: dotted arc and landing ring. Star marker: a gold star over the helmet. Names: Titan Tokens, Dynasty (the long mode, not Career), Coach's call and Quick game.
 - 2026-11-22, 7:08 PM: "go" on the v0.7.0 release plan. The 13 judgment calls in its section 11 stand as written.
-- 2026-11-22: Asked for a review of Retro Bowl's features to make this game better. "add all your suggestions to the next release": ideas 16 to 27 are the v0.7.0 scope.
+- 2026-11-22: Asked for a review of a popular retro football game's features to make this game better. "add all your suggestions to the next release": ideas 16 to 27 are the v0.7.0 scope.
 - 2026-11-22: "One big v0.7.0", not three waves.
 - 2026-11-22: Drop the rehab centre. No injuries, no change to the calm level.
 - 2026-11-22: Upgrades raise real ratings in Career mode only. Exhibition and Season stay even. Logged as Proposed override row 11 (G4.20) for BC to approve.
@@ -423,7 +423,7 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 - 2026-11-16: "yes" to fixing the silent sound effects found in Tiny Tailwind wherever the same route was missing. Shipped here as v0.3.5.
 - 2026-11-14: Focus on on-field play. Godot for Android and browser. Angled camera with low-poly 3D.
 - 2026-11-14: 11 on 11. Arcade feel. Use Patch.gg.
-- 2026-11-14: Name is Tiny Titans Football. BC kept the name after seeing the overlap notes (DC Comics "Tiny Titans", Tennessee Titans).
+- 2026-11-14: Name is Tiny Titans Football. BC kept the name after seeing the overlap notes.
 - 2026-11-14: Keep the test signing key for now. Ended in v0.2.0: it uses the real key.
 - 2026-11-14: Game standards and engineering standards are two separate files. Rule ids carry G and E prefixes. One `STANDARDS_OVERRIDES.md` per game. The master copy lives in the private repo `game-standards`.
 - 2026-11-14: Fix the engineering open items in `STANDARDS_OVERRIDES.md` as part of v0.2.
